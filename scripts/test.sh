@@ -16,11 +16,13 @@ fi
 port_dir=$PORTSDIR/lang/vitte
 
 pkg install -y portlint portfmt
+export DEVELOPER=yes
 portlint -AC "$repo_root/ports/lang/vitte"
 portclippy "$repo_root/ports/lang/vitte/Makefile"
 
 export BATCH=yes
 export LICENSES_ACCEPTED="GPLv3 VFPL"
+mkdir -p "$PORTSDIR/packages/All"
 make -C "$port_dir" test
 make -C "$port_dir" install package
 

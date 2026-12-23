@@ -13,4 +13,5 @@ port_dir=$PORTSDIR/lang/vitte
 
 export BATCH=yes
 export LICENSES_ACCEPTED="GPLv3 VFPL"
+mkdir -p "$PORTSDIR/packages/All"
 make -C "$port_dir" package
