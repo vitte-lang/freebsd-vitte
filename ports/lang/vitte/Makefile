@@ -29,11 +29,7 @@ TEST_TARGET=	check
 
 VITTE_VERSION=	1.0_12.2026_3
 
-.if ${ARCH} == "amd64"
-VITTE_ARCH=	x86_64
-.elif ${ARCH} == "aarch64"
-VITTE_ARCH=	aarch64
-.endif
+VITTE_ARCH=	${ARCH:S/amd64/x86_64/}
 
 ONLY_FOR_ARCHS=	aarch64 amd64
 
