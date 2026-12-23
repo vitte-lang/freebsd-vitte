@@ -15,7 +15,9 @@ LICENSE_PERMS_VFPL=	dist-mirror dist-sell pkg-mirror pkg-sell
 
 ONLY_FOR_ARCHS=	aarch64 amd64
 
-BUILD_DEPENDS=	qbe:devel/qbe
+BUILD_DEPENDS=	bash:shells/bash \
+		python3:lang/python3 \
+		qbe:devel/qbe
 RUN_DEPENDS=	qbe:devel/qbe
 
 USES=		compiler:c11 gmake python:3.10+ shebangfix
@@ -43,6 +45,9 @@ WRKSRC=		${WRKDIR}/vitte-${GH_TAGNAME}
 
 post-patch:
 	${REINPLACE_CMD} -e 's|python3|${PYTHON_CMD}|g' ${WRKSRC}/scripts/vitte
+
+pre-build:
+	${GMAKE} -C ${WRKSRC} clean
 
 do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/bin
