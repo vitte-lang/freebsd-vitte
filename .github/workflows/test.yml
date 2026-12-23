@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   install-test:
-    name: FreeBSD ${{ matrix.release }} / ${{ matrix.arch }}
+    name: Test FreeBSD ${{ matrix.release }} / ${{ matrix.arch }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
