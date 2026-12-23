@@ -7,7 +7,9 @@ packages, signatures, or public repository metadata have been published.
 
 - Public repository: <https://github.com/vitte-lang/freebsd-vitte>
 - Feature branch: `feat/initial-freebsd-ports`
-- No pull request has been opened yet.
+- Draft pull request: <https://github.com/vitte-lang/freebsd-vitte/pull/1>
+- FreeBSD 14.4/15.1 × amd64/aarch64 CI checks are queued; none has completed
+  yet.
 - `freebsd.vitte-lang.org` DNS and HTTPS are not configured or verified.
 - GitHub Pages is the planned fallback, but no deployment has been made.
 
