@@ -27,6 +27,7 @@ SHEBANG_FILES=	scripts/vitte_cli.py scripts/vitte_packages.py
 MAKE_ARGS=	ARCH=${VITTE_ARCH} \
 		DEFAULT_TARGET=${VITTE_ARCH} \
 		VERSION=${VITTE_VERSION} \
+		PYTHON=${PYTHON_CMD} \
 		CC=${CC} \
 		QBE=${LOCALBASE}/bin/qbe \
 		CFLAGS="${CFLAGS} -std=c11 -D_XOPEN_SOURCE=700 -Iinclude -Wall -Wextra -Werror -pedantic -Wno-unused-parameter" \
@@ -39,6 +40,9 @@ SUB_LIST=	PREFIX=${PREFIX}
 VITTE_VERSION=	1.0_12.2026_3
 VITTE_ARCH=	${ARCH:S/amd64/x86_64/}
 WRKSRC=		${WRKDIR}/vitte-${GH_TAGNAME}
+
+post-patch:
+	${REINPLACE_CMD} -e 's|python3|${PYTHON_CMD}|g' ${WRKSRC}/scripts/vitte
 
 do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/bin

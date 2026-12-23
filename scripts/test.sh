@@ -16,6 +16,7 @@ fi
 port_dir=$PORTSDIR/lang/vitte
 
 pkg install -y portlint portfmt
+git config --global --add safe.directory "$repo_root"
 export DEVELOPER=yes
 portlint -AC "$repo_root/ports/lang/vitte"
 portclippy "$repo_root/ports/lang/vitte/Makefile"
