@@ -8,7 +8,7 @@ libexec/vitte/package-keys/9da65b67fd67a49061edb55590a0cb87e709f23ee2c95640af2eb
 libexec/vitte/vitte
 libexec/vitte/vitte_cli.py
 libexec/vitte/vitte_packages.py
-share/doc/vitte/CLI_SYSTEM.md
-share/doc/vitte/PACKAGE_MANAGER.md
+%%DOCSDIR%%/CLI_SYSTEM.md
+%%DOCSDIR%%/PACKAGE_MANAGER.md
 share/licenses/vitte/runtime-COPYING
 @dir lib/vitte/package

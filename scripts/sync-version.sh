@@ -25,7 +25,7 @@ else
 	digest=$(sha256 -q "$archive")
 fi
 size=$(wc -c < "$archive" | tr -d ' ')
-distfile="vitte-${commit}_GH0.tar.gz"
+distfile="vitte-lang-vitte-${port_version}-${commit}_GH0.tar.gz"
 timestamp=$(date +%s)
 
 python3 - "$repo_root" "$version" "$port_version" "$commit" "$digest" "$size" "$distfile" "$timestamp" <<'PY'

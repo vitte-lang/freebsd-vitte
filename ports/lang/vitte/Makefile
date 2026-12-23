@@ -29,13 +29,13 @@ TEST_TARGET=	check
 
 VITTE_VERSION=	1.0_12.2026_3
 
-.if ${MACHINE_ARCH} == "amd64"
+.if ${ARCH} == "amd64"
 VITTE_ARCH=	x86_64
-.elif ${MACHINE_ARCH} == "aarch64"
+.elif ${ARCH} == "aarch64"
 VITTE_ARCH=	aarch64
 .endif
 
-ONLY_FOR_ARCHS=	amd64 aarch64
+ONLY_FOR_ARCHS=	aarch64 amd64
 
 MAKE_ARGS=	ARCH=${VITTE_ARCH} \
 		DEFAULT_TARGET=${VITTE_ARCH} \
@@ -57,8 +57,8 @@ do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/lib/vitte/package
 	${INSTALL_DATA} ${WRKSRC}/VERSION ${STAGEDIR}${PREFIX}/lib/vitte/VERSION
 	${INSTALL_DATA} ${WRKSRC}/rt/vitte.c ${WRKSRC}/rt/vitte_io.c ${WRKSRC}/rt/vitte.h ${STAGEDIR}${PREFIX}/lib/vitte/
-	${MKDIR} ${STAGEDIR}${PREFIX}/share/doc/vitte ${STAGEDIR}${PREFIX}/share/licenses/vitte
-	${INSTALL_DATA} ${WRKSRC}/CLI_SYSTEM.md ${WRKSRC}/PACKAGE_MANAGER.md ${STAGEDIR}${PREFIX}/share/doc/vitte/
+	${MKDIR} ${STAGEDIR}${DOCSDIR} ${STAGEDIR}${PREFIX}/share/licenses/vitte
+	${INSTALL_DATA} ${WRKSRC}/CLI_SYSTEM.md ${WRKSRC}/PACKAGE_MANAGER.md ${STAGEDIR}${DOCSDIR}/
 	${INSTALL_DATA} ${WRKSRC}/rt/COPYING ${STAGEDIR}${PREFIX}/share/licenses/vitte/runtime-COPYING
 
 .include <bsd.port.mk>

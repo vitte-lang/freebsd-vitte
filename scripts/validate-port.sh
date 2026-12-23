@@ -16,7 +16,7 @@ port_version=$(value vitte_port_version)
 commit=$(value vitte_commit)
 digest=$(value vitte_source_sha256)
 size=$(value vitte_source_size)
-distfile="vitte-${commit}_GH0.tar.gz"
+distfile="vitte-lang-vitte-${port_version}-${commit}_GH0.tar.gz"
 
 normalized_version=$(printf '%s' "$version" | tr '_' '.')
 [ "$normalized_version" = "$port_version" ] || { echo "Port version does not match normalized upstream version" >&2; exit 1; }
@@ -28,11 +28,15 @@ grep -Fqx "GH_TAGNAME=	$commit" "$makefile"
 grep -Fqx "VITTE_VERSION=	$version" "$makefile"
 grep -Fqx 'BUILD_DEPENDS=	qbe:devel/qbe' "$makefile"
 grep -Fqx 'RUN_DEPENDS=	qbe:devel/qbe' "$makefile"
-grep -Fqx 'ONLY_FOR_ARCHS=	amd64 aarch64' "$makefile"
+grep -Fqx 'ONLY_FOR_ARCHS=	aarch64 amd64' "$makefile"
+grep -Fqx ".if \${ARCH} == \"amd64\"" "$makefile"
+grep -Fqx ".elif \${ARCH} == \"aarch64\"" "$makefile"
 grep -Fqx 'LICENSE_COMB=	dual' "$makefile"
 grep -Fqx "LICENSE_FILE_VFPL=	\${WRKSRC}/LICENSE" "$makefile"
 grep -Fqx "SHA256 ($distfile) = $digest" "$distinfo"
 grep -Fqx "SIZE ($distfile) = $size" "$distinfo"
+grep -Fqx '%%DOCSDIR%%/CLI_SYSTEM.md' "$plist"
+grep -Fqx '%%DOCSDIR%%/PACKAGE_MANAGER.md' "$plist"
 grep -q '^libexec/vitte/vitte_packages.py$' "$plist"
 grep -q '^@dir lib/vitte/package$' "$plist"
 if grep -Eq '(^|/)(package/(core|io|math|json)|vittesh|shoebill-editor|vfd-e|VitteLangVsCode)(/|$)' "$plist"; then
