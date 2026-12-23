@@ -1,0 +1,14 @@
+bin/vitte
+bin/vittec
+lib/vitte/VERSION
+lib/vitte/vitte.c
+lib/vitte/vitte.h
+lib/vitte/vitte_io.c
+libexec/vitte/package-keys/9da65b67fd67a49061edb55590a0cb87e709f23ee2c95640af2ebfd8dfc9c26d.pem
+libexec/vitte/vitte
+libexec/vitte/vitte_cli.py
+libexec/vitte/vitte_packages.py
+share/doc/vitte/CLI_SYSTEM.md
+share/doc/vitte/PACKAGE_MANAGER.md
+share/licenses/vitte/runtime-COPYING
+@dir lib/vitte/package

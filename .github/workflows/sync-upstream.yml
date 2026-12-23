@@ -1,0 +1,28 @@
+name: Sync upstream version
+
+on:
+  schedule:
+    - cron: "19 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Update pinned source version and checksum
+        run: ./scripts/sync-version.sh
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
+        with:
+          branch: automation/sync-upstream
+          delete-branch: true
+          title: "chore(freebsd): sync upstream Vitte version"
+          commit-message: "chore(freebsd): sync upstream Vitte version"
+          body: |
+            Refresh the Vitte source commit, version, and verified archive digest.
+
+            The FreeBSD build and installation workflows must pass before merge.

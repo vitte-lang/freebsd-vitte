@@ -1,0 +1,7 @@
+Vitte: {
+	url: "https://vitte-lang.github.io/freebsd-vitte/${ABI}"
+	mirror_type: "http"
+	signature_type: "PUBKEY"
+	pubkey: "/usr/local/etc/pkg/keys/vitte.pub"
+	enabled: yes
+}
