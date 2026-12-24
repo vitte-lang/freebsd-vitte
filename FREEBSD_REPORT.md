@@ -50,7 +50,7 @@ packages, signatures, or public repository metadata have been published.
 - No organization-controlled FreeBSD/Poudriere runner is configured. The
   signing workflow intentionally requires one so private keys are never sent
   to the third-party FreeBSD VM action used by CI tests.
-- There is no authorized repository signing key in GitHub Actions. The
+- There is no authorized repository signing key in the local signing environment. The
   publication workflow fails closed unless protected signing secrets are set.
 - The custom VFPL license needs FreeBSD Ports policy review before an official
   Ports submission. A monitored maintainer email must also be confirmed.

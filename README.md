@@ -41,7 +41,7 @@ are claimed as working before that publication.
 ## Validation and release
 
 Run `make check` for local shell and metadata checks. Native FreeBSD compilation,
-port tests, installation, smoke compilation, and removal run in GitHub Actions
+port tests, installation, smoke compilation, and removal are performed manually on FreeBSD
 VMs. A package repository release requires both protected signing secrets and
 successful build/install workflows. Publication signs `pkg` repository
 metadata; clients must use the published public key and keep signature checks

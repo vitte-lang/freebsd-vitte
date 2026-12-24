@@ -9,7 +9,7 @@ URLs in issues or pull requests.
 - Client configuration must use the published HTTPS URL and the matching
   repository public key.
 - Package and repository signature verification must remain enabled.
-- Signing keys belong only in protected GitHub Actions secrets and must never
+- Signing keys belong only in protected local secure storage and must never
   be committed.
 - Do not publish packages until native FreeBSD CI passes for the advertised
   ABI and the repository metadata signature has been verified from a clean VM.
