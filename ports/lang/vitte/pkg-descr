@@ -1,0 +1,6 @@
+Vitte is a statically typed, compiled programming language. This port
+installs the native compiler, command-line driver, runtime source files, and
+the resources needed by the Vitte package manager.
+
+The QBE backend is provided by the native devel/qbe port. Vitte's core, io,
+math, and json packages are distributed separately.

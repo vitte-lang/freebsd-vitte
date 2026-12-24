@@ -1,0 +1,8 @@
+This repository's original packaging and workflow files are licensed under
+the GNU General Public License, version 3 or later.
+
+The Vitte compiler and QBE sources retain their respective upstream licenses.
+See the FreeBSD Ports package's license files and the upstream repositories
+before redistributing source or binary packages.
+
+SPDX-License-Identifier: GPL-3.0-or-later

@@ -1,0 +1,6 @@
+/artifacts/
+/public/
+*.core
+*.pkg
+*.txz
+*.tmp

@@ -1,0 +1,6 @@
+#!/bin/sh
+VITTE_ROOT=${VITTE_ROOT:-"%%PREFIX%%/lib/vitte"}
+VITTE_QBE=${VITTE_QBE:-"%%PREFIX%%/bin/qbe"}
+VITTEC=${VITTEC:-"%%PREFIX%%/bin/vittec"}
+export VITTE_ROOT VITTE_QBE VITTEC
+exec "%%PREFIX%%/libexec/vitte/vitte" "$@"
