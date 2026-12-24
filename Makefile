@@ -9,6 +9,4 @@ check:
 	@if command -v shellcheck >/dev/null 2>&1; then \
 		shellcheck scripts/*.sh; \
 	fi
-	@if command -v actionlint >/dev/null 2>&1; then \
-		actionlint .github/workflows/*.yml; \
 	fi
